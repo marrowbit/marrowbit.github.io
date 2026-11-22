@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free online DOT editor | Marrowbit</title>
+<meta name="description" content="Write Graphviz DOT in your browser and see the diagram as you type. Free. Runs on your device, sends nothing. Export SVG or PNG, share by link.">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; connect-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="dot-editor.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274b8f'/%3E%3Cpath d='M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Marrowbit home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z" fill="currentColor"/><path d="M7 27l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<span>Marrowbit</span>
+</a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap wide">
+<h1>Free online DOT editor</h1>
+<p>Type DOT, see the diagram. It runs in your browser. Nothing you write is sent anywhere.</p>
+<section class="card dv-card">
+<h2>Edit DOT inside your JetBrains IDE: DotView</h2>
+<p>Syntax highlighting, structure view, rename, and a live preview next to your code. <a href="index.html#dotview">See DotView</a>.</p>
+</section>
+<div class="ed" id="ed">
+<div class="ed-bar">
+<label>Example <select id="example"></select></label>
+<label>Engine <select id="engine">
+<option>dot</option><option>neato</option><option>fdp</option><option>sfdp</option><option>circo</option><option>twopi</option>
+</select></label>
+<button type="button" id="b-svg">Export SVG</button>
+<button type="button" id="b-png">Export PNG</button>
+<button type="button" id="b-share">Copy share link</button>
+</div>
+<div class="ed-panes">
+<div class="ed-src">
+<div class="ed-box">
+<div class="ed-gutter" id="gutter" aria-hidden="true"></div>
+<textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="DOT source"></textarea>
+</div>
+<p class="ed-status" id="status" role="status" aria-live="polite">Loading…</p>
+</div>
+<div class="ed-out"><img id="out" alt="Diagram preview" hidden></div>
+</div>
+<noscript><p>This editor needs JavaScript.</p></noscript>
+</div>
+<p class="ed-note">The share link keeps your graph in the part of the address after the <code>#</code>. Your browser never sends that part to a server. The editor draws with Graphviz compiled to WebAssembly (Viz.js, MIT; Graphviz, EPL 2.0). <a href="third-party-notices.txt">Third-party notices</a>.</p>
+<script src="dot-editor.js"></script>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<p>© 2026 Marrowbit. Marrowbit is not affiliated with or endorsed by JetBrains. IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o.</p>
+</div>
+</footer>
+</body>
+</html>
