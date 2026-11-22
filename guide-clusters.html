@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOT subgraphs and clusters | Marrowbit</title>
+<meta name="description" content="Group nodes in Graphviz DOT with subgraphs and labeled cluster boxes. Examples for grouping, styling and linking between clusters.">
+
+<link rel="canonical" href="https://marrowbit.github.io/guide-clusters.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marrowbit">
+<meta property="og:title" content="DOT subgraphs and clusters | Marrowbit">
+<meta property="og:description" content="Group nodes in Graphviz DOT with subgraphs and labeled cluster boxes. Examples for grouping, styling and linking between clusters.">
+<meta property="og:url" content="https://marrowbit.github.io/guide-clusters.html">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274b8f'/%3E%3Cpath d='M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Marrowbit home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z" fill="currentColor"/><path d="M7 27l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<span>Marrowbit</span>
+</a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Subgraphs and clusters</h1>
+<p>A subgraph is a group of nodes inside braces. It has two common uses: drawing a labeled box around the group, and giving the group shared settings. Each example opens in the <a href="dot-editor.html">editor</a>.</p>
+
+<h2>A cluster is a box</h2>
+<p>A subgraph whose name starts with <code>cluster</code> is drawn with a border. The prefix is the trigger. <code>cluster_web</code> works, <code>web</code> does not draw a box.</p>
+<pre class="dot"><code>digraph {
+  subgraph cluster_front {
+    label="Front end"
+    browser
+    app
+  }
+  subgraph cluster_back {
+    label="Back end"
+    api
+    db [shape=cylinder]
+  }
+  browser -> app -> api -> db
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgc3ViZ3JhcGggY2x1c3Rlcl9mcm9udCB7CiAgICBsYWJlbD0iRnJvbnQgZW5kIgogICAgYnJvd3NlcgogICAgYXBwCiAgfQogIHN1YmdyYXBoIGNsdXN0ZXJfYmFjayB7CiAgICBsYWJlbD0iQmFjayBlbmQiCiAgICBhcGkKICAgIGRiIFtzaGFwZT1jeWxpbmRlcl0KICB9CiAgYnJvd3NlciAtPiBhcHAgLT4gYXBpIC0-IGRiCn0K">Open this in the editor</a></p>
+
+<h2>Style the box</h2>
+<p>Inside the cluster, set <code>style</code>, <code>color</code> and <code>fillcolor</code>. Settings for nodes written inside a cluster apply only there.</p>
+<pre class="dot"><code>digraph {
+  subgraph cluster_a {
+    label="Team A"
+    style="rounded,filled"
+    fillcolor="#e8f0ff"
+    color="#274b8f"
+    node [shape=box style=filled fillcolor=white]
+    a1 -> a2
+  }
+  subgraph cluster_b {
+    label="Team B"
+    style=dashed
+    b1 -> b2
+  }
+  a2 -> b1
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgc3ViZ3JhcGggY2x1c3Rlcl9hIHsKICAgIGxhYmVsPSJUZWFtIEEiCiAgICBzdHlsZT0icm91bmRlZCxmaWxsZWQiCiAgICBmaWxsY29sb3I9IiNlOGYwZmYiCiAgICBjb2xvcj0iIzI3NGI4ZiIKICAgIG5vZGUgW3NoYXBlPWJveCBzdHlsZT1maWxsZWQgZmlsbGNvbG9yPXdoaXRlXQogICAgYTEgLT4gYTIKICB9CiAgc3ViZ3JhcGggY2x1c3Rlcl9iIHsKICAgIGxhYmVsPSJUZWFtIEIiCiAgICBzdHlsZT1kYXNoZWQKICAgIGIxIC0-IGIyCiAgfQogIGEyIC0-IGIxCn0K">Open this in the editor</a></p>
+
+<h2>Nesting</h2>
+<p>Clusters can sit inside clusters.</p>
+<pre class="dot"><code>digraph {
+  subgraph cluster_company {
+    label="Company"
+    subgraph cluster_dev {
+      label="Development"
+      dev1; dev2
+    }
+    subgraph cluster_ops {
+      label="Operations"
+      ops1
+    }
+  }
+  dev1 -> ops1
+  dev2 -> ops1
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgc3ViZ3JhcGggY2x1c3Rlcl9jb21wYW55IHsKICAgIGxhYmVsPSJDb21wYW55IgogICAgc3ViZ3JhcGggY2x1c3Rlcl9kZXYgewogICAgICBsYWJlbD0iRGV2ZWxvcG1lbnQiCiAgICAgIGRldjE7IGRldjIKICAgIH0KICAgIHN1YmdyYXBoIGNsdXN0ZXJfb3BzIHsKICAgICAgbGFiZWw9Ik9wZXJhdGlvbnMiCiAgICAgIG9wczEKICAgIH0KICB9CiAgZGV2MSAtPiBvcHMxCiAgZGV2MiAtPiBvcHMxCn0K">Open this in the editor</a></p>
+
+<h2>Edges between clusters</h2>
+<p>An edge always joins two nodes. To make it look like it joins the boxes, set <code>compound=true</code> on the graph and use <code>lhead</code> and <code>ltail</code> on the edge. The edge stops at the cluster border.</p>
+<pre class="dot"><code>digraph {
+  compound=true
+  subgraph cluster_one { label="One"; a; b }
+  subgraph cluster_two { label="Two"; c; d }
+  a -> c [lhead=cluster_two ltail=cluster_one]
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgY29tcG91bmQ9dHJ1ZQogIHN1YmdyYXBoIGNsdXN0ZXJfb25lIHsgbGFiZWw9Ik9uZSI7IGE7IGIgfQogIHN1YmdyYXBoIGNsdXN0ZXJfdHdvIHsgbGFiZWw9IlR3byI7IGM7IGQgfQogIGEgLT4gYyBbbGhlYWQ9Y2x1c3Rlcl90d28gbHRhaWw9Y2x1c3Rlcl9vbmVdCn0K">Open this in the editor</a></p>
+
+<h2>Subgraph without a box</h2>
+<p>Without the <code>cluster</code> prefix a subgraph draws no border, but it still groups. A common use is <code>rank=same</code>.</p>
+<pre class="dot"><code>digraph {
+  rankdir=LR
+  start -> a -> end
+  start -> b -> end
+  subgraph { rank=same; a; b }
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgcmFua2Rpcj1MUgogIHN0YXJ0IC0-IGEgLT4gZW5kCiAgc3RhcnQgLT4gYiAtPiBlbmQKICBzdWJncmFwaCB7IHJhbms9c2FtZTsgYTsgYiB9Cn0K">Open this in the editor</a></p>
+<p>Back to: <a href="guide-syntax.html">syntax</a>, <a href="guide-attributes.html">attributes</a>, <a href="guides.html">all guides</a>.</p>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<p>© 2026 Marrowbit. Marrowbit is not affiliated with or endorsed by JetBrains. IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o.</p>
+</div>
+</footer>
+</body>
+</html>

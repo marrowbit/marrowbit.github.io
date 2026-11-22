@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOT syntax cheat sheet | Marrowbit</title>
+<meta name="description" content="The Graphviz DOT language in one page: graphs, nodes, edges, labels, quoting and comments, each with an example you can open and edit.">
+
+<link rel="canonical" href="https://marrowbit.github.io/guide-syntax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marrowbit">
+<meta property="og:title" content="DOT syntax cheat sheet | Marrowbit">
+<meta property="og:description" content="The Graphviz DOT language in one page: graphs, nodes, edges, labels, quoting and comments, each with an example you can open and edit.">
+<meta property="og:url" content="https://marrowbit.github.io/guide-syntax.html">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274b8f'/%3E%3Cpath d='M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Marrowbit home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z" fill="currentColor"/><path d="M7 27l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<span>Marrowbit</span>
+</a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>DOT syntax cheat sheet</h1>
+<p>A DOT file describes one graph. You list nodes and the edges between them. A layout engine decides where everything goes. Every example below has a link that opens it in the <a href="dot-editor.html">editor</a>.</p>
+
+<h2>The smallest graph</h2>
+<p>Start with <code>digraph</code> for arrows (directed) or <code>graph</code> for plain lines (undirected). Mentioning a name in an edge creates the node.</p>
+<pre class="dot"><code>digraph {
+  start -> middle -> end
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgc3RhcnQgLT4gbWlkZGxlIC0-IGVuZAp9Cg">Open this in the editor</a></p>
+
+<h2>Arrows and lines</h2>
+<p>In a <code>digraph</code> use <code>-&gt;</code>. In a <code>graph</code> use <code>--</code>. Mixing them is an error.</p>
+<pre class="dot"><code>graph {
+  a -- b -- c
+  a -- c
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=Z3JhcGggewogIGEgLS0gYiAtLSBjCiAgYSAtLSBjCn0K">Open this in the editor</a></p>
+
+<h2>Several targets at once</h2>
+<p>Braces group nodes, so one edge line can fan out.</p>
+<pre class="dot"><code>digraph {
+  server -> { web mobile api }
+  { web mobile } -> cache
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgc2VydmVyIC0-IHsgd2ViIG1vYmlsZSBhcGkgfQogIHsgd2ViIG1vYmlsZSB9IC0-IGNhY2hlCn0K">Open this in the editor</a></p>
+
+<h2>Labels</h2>
+<p>A node shows its name by default. Set <code>label</code> to show something else. Edges can have labels too. Square brackets hold attributes.</p>
+<pre class="dot"><code>digraph {
+  a [label="Order received"]
+  b [label="Packed"]
+  a -> b [label="after payment"]
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgYSBbbGFiZWw9Ik9yZGVyIHJlY2VpdmVkIl0KICBiIFtsYWJlbD0iUGFja2VkIl0KICBhIC0-IGIgW2xhYmVsPSJhZnRlciBwYXltZW50Il0KfQo">Open this in the editor</a></p>
+
+<h2>Quotes</h2>
+<p>A name made of letters, digits and underscores needs no quotes. Spaces, dashes and most punctuation do. Use double quotes. Inside a quoted string, <code>\n</code> starts a new line.</p>
+<pre class="dot"><code>digraph {
+  "first step" -> "second-step"
+  "second-step" [label="Line one\nLine two"]
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgImZpcnN0IHN0ZXAiIC0-ICJzZWNvbmQtc3RlcCIKICAic2Vjb25kLXN0ZXAiIFtsYWJlbD0iTGluZSBvbmVcbkxpbmUgdHdvIl0KfQo">Open this in the editor</a></p>
+
+<h2>Comments and semicolons</h2>
+<p>Use <code>//</code> or <code>#</code> at the start of a line, or <code>/* ... */</code> for a block. Semicolons at the end of statements are optional.</p>
+<pre class="dot"><code>digraph {
+  // one-line comment
+  a -> b;   /* semicolons are fine */
+  b -> c
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgLy8gb25lLWxpbmUgY29tbWVudAogIGEgLT4gYjsgICAvKiBzZW1pY29sb25zIGFyZSBmaW5lICovCiAgYiAtPiBjCn0K">Open this in the editor</a></p>
+
+<h2>Defaults for many nodes</h2>
+<p>Put <code>node [...]</code> or <code>edge [...]</code> in the graph body. It applies to everything written after it.</p>
+<pre class="dot"><code>digraph {
+  node [shape=box]
+  edge [color=gray]
+  a -> b -> c
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgbm9kZSBbc2hhcGU9Ym94XQogIGVkZ2UgW2NvbG9yPWdyYXldCiAgYSAtPiBiIC0-IGMKfQo">Open this in the editor</a></p>
+
+<h2>Direction</h2>
+<p>Graphs are drawn top to bottom. <code>rankdir=LR</code> draws left to right.</p>
+<pre class="dot"><code>digraph {
+  rankdir=LR
+  idea -> draft -> review -> ship
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgcmFua2Rpcj1MUgogIGlkZWEgLT4gZHJhZnQgLT4gcmV2aWV3IC0-IHNoaXAKfQo">Open this in the editor</a></p>
+
+<h2>Ports: arrows to a part of a node</h2>
+<p>A record-shaped node can have named fields. Write <code>node:field</code> to point at one.</p>
+<pre class="dot"><code>digraph {
+  node [shape=record]
+  list [label="&lt;head&gt; head|&lt;mid&gt; middle|&lt;tail&gt; tail"]
+  other [label="&lt;x&gt; x|&lt;y&gt; y"]
+  list:head -> other:x
+  list:tail -> other:y
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgbm9kZSBbc2hhcGU9cmVjb3JkXQogIGxpc3QgW2xhYmVsPSI8aGVhZD4gaGVhZHw8bWlkPiBtaWRkbGV8PHRhaWw-IHRhaWwiXQogIG90aGVyIFtsYWJlbD0iPHg-IHh8PHk-IHkiXQogIGxpc3Q6aGVhZCAtPiBvdGhlcjp4CiAgbGlzdDp0YWlsIC0-IG90aGVyOnkKfQo">Open this in the editor</a></p>
+
+<h2>When it breaks</h2>
+<p>The editor shows the line number of the first syntax error. The usual causes: a missing closing brace, an unquoted name with a space, or <code>--</code> in a <code>digraph</code>.</p>
+<p>Next: <a href="guide-attributes.html">attributes</a>, <a href="guide-clusters.html">clusters</a>, <a href="guides.html">all guides</a>.</p>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<p>© 2026 Marrowbit. Marrowbit is not affiliated with or endorsed by JetBrains. IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOT attributes guide: shapes, colors, arrows | Marrowbit</title>
+<meta name="description" content="How to change the look of a Graphviz DOT diagram: node shapes, colors, edge styles, arrowheads, direction and spacing, with examples to edit.">
+
+<link rel="canonical" href="https://marrowbit.github.io/guide-attributes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marrowbit">
+<meta property="og:title" content="DOT attributes guide: shapes, colors, arrows | Marrowbit">
+<meta property="og:description" content="How to change the look of a Graphviz DOT diagram: node shapes, colors, edge styles, arrowheads, direction and spacing, with examples to edit.">
+<meta property="og:url" content="https://marrowbit.github.io/guide-attributes.html">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274b8f'/%3E%3Cpath d='M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Marrowbit home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z" fill="currentColor"/><path d="M7 27l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<span>Marrowbit</span>
+</a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Node, edge and graph attributes</h1>
+<p>Attributes go in square brackets after a node or edge, as <code>name=value</code> pairs separated by spaces or commas. This page shows the ones you will use most. Each example opens in the <a href="dot-editor.html">editor</a>.</p>
+
+<h2>Node shapes</h2>
+<p><code>shape</code> picks the outline. The default is an ellipse.</p>
+<pre class="dot"><code>digraph {
+  rankdir=LR
+  a [shape=box]
+  b [shape=ellipse]
+  c [shape=diamond]
+  d [shape=circle]
+  e [shape=cylinder]
+  f [shape=note]
+  a -> b -> c -> d -> e -> f
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgcmFua2Rpcj1MUgogIGEgW3NoYXBlPWJveF0KICBiIFtzaGFwZT1lbGxpcHNlXQogIGMgW3NoYXBlPWRpYW1vbmRdCiAgZCBbc2hhcGU9Y2lyY2xlXQogIGUgW3NoYXBlPWN5bGluZGVyXQogIGYgW3NoYXBlPW5vdGVdCiAgYSAtPiBiIC0-IGMgLT4gZCAtPiBlIC0-IGYKfQo">Open this in the editor</a></p>
+
+<h2>Color and fill</h2>
+<p><code>color</code> is the outline. <code>fillcolor</code> only shows when <code>style=filled</code>. Use names such as <code>red</code> or hex values such as <code>"#ffe08a"</code>.</p>
+<pre class="dot"><code>digraph {
+  ok   [shape=box style=filled fillcolor="#c9f0c9" color="#2a7a2a"]
+  warn [shape=box style=filled fillcolor="#ffe08a" color="#a37400"]
+  bad  [shape=box style=filled fillcolor="#f7c6c6" color="#a82020" fontcolor="#7a0000"]
+  ok -> warn -> bad
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgb2sgICBbc2hhcGU9Ym94IHN0eWxlPWZpbGxlZCBmaWxsY29sb3I9IiNjOWYwYzkiIGNvbG9yPSIjMmE3YTJhIl0KICB3YXJuIFtzaGFwZT1ib3ggc3R5bGU9ZmlsbGVkIGZpbGxjb2xvcj0iI2ZmZTA4YSIgY29sb3I9IiNhMzc0MDAiXQogIGJhZCAgW3NoYXBlPWJveCBzdHlsZT1maWxsZWQgZmlsbGNvbG9yPSIjZjdjNmM2IiBjb2xvcj0iI2E4MjAyMCIgZm9udGNvbG9yPSIjN2EwMDAwIl0KICBvayAtPiB3YXJuIC0-IGJhZAp9Cg">Open this in the editor</a></p>
+
+<h2>Rounded boxes and fonts</h2>
+<p>Several styles can be combined with commas inside quotes.</p>
+<pre class="dot"><code>digraph {
+  node [shape=box style="rounded,filled" fillcolor="#e8f0ff" fontname="Helvetica"]
+  a [label="Plan" fontsize=18]
+  b [label="Build"]
+  a -> b
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgbm9kZSBbc2hhcGU9Ym94IHN0eWxlPSJyb3VuZGVkLGZpbGxlZCIgZmlsbGNvbG9yPSIjZThmMGZmIiBmb250bmFtZT0iSGVsdmV0aWNhIl0KICBhIFtsYWJlbD0iUGxhbiIgZm9udHNpemU9MThdCiAgYiBbbGFiZWw9IkJ1aWxkIl0KICBhIC0-IGIKfQo">Open this in the editor</a></p>
+
+<h2>Edge style and arrowheads</h2>
+<p><code>style</code> can be <code>dashed</code>, <code>dotted</code> or <code>bold</code>. <code>arrowhead</code> changes the tip. <code>dir=both</code> puts a tip on both ends.</p>
+<pre class="dot"><code>digraph {
+  a -> b [style=dashed]
+  a -> c [style=bold color=blue]
+  a -> d [arrowhead=diamond]
+  a -> e [arrowhead=none]
+  a -> f [dir=both arrowtail=odot]
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgYSAtPiBiIFtzdHlsZT1kYXNoZWRdCiAgYSAtPiBjIFtzdHlsZT1ib2xkIGNvbG9yPWJsdWVdCiAgYSAtPiBkIFthcnJvd2hlYWQ9ZGlhbW9uZF0KICBhIC0-IGUgW2Fycm93aGVhZD1ub25lXQogIGEgLT4gZiBbZGlyPWJvdGggYXJyb3d0YWlsPW9kb3RdCn0K">Open this in the editor</a></p>
+
+<h2>Edge labels and thickness</h2>
+<pre class="dot"><code>digraph {
+  rankdir=LR
+  user -> api [label="request" penwidth=2]
+  api -> user [label="reply" style=dashed]
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgcmFua2Rpcj1MUgogIHVzZXIgLT4gYXBpIFtsYWJlbD0icmVxdWVzdCIgcGVud2lkdGg9Ml0KICBhcGkgLT4gdXNlciBbbGFiZWw9InJlcGx5IiBzdHlsZT1kYXNoZWRdCn0K">Open this in the editor</a></p>
+
+<h2>Graph-wide settings</h2>
+<p>Set these as plain lines in the graph body. <code>nodesep</code> and <code>ranksep</code> control spacing (in inches). <code>label</code> on the graph adds a title; <code>labelloc=t</code> puts it on top.</p>
+<pre class="dot"><code>digraph {
+  label="Release pipeline"
+  labelloc=t
+  rankdir=LR
+  nodesep=0.5
+  ranksep=0.9
+  node [shape=box]
+  commit -> test -> package -> deploy
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgbGFiZWw9IlJlbGVhc2UgcGlwZWxpbmUiCiAgbGFiZWxsb2M9dAogIHJhbmtkaXI9TFIKICBub2Rlc2VwPTAuNQogIHJhbmtzZXA9MC45CiAgbm9kZSBbc2hhcGU9Ym94XQogIGNvbW1pdCAtPiB0ZXN0IC0-IHBhY2thZ2UgLT4gZGVwbG95Cn0K">Open this in the editor</a></p>
+
+<h2>Keeping two nodes on one row</h2>
+<p><code>rank=same</code> inside braces forces nodes onto the same level.</p>
+<pre class="dot"><code>digraph {
+  a -> b -> c
+  a -> x -> y
+  { rank=same; b; x }
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=dot&amp;g=ZGlncmFwaCB7CiAgYSAtPiBiIC0-IGMKICBhIC0-IHggLT4geQogIHsgcmFuaz1zYW1lOyBiOyB4IH0KfQo">Open this in the editor</a></p>
+
+<h2>Other layout engines</h2>
+<p>The default engine, <code>dot</code>, draws layers and suits flows and trees. <code>neato</code> and <code>fdp</code> spread nodes out like springs and suit networks. <code>circo</code> puts nodes on a circle. <code>twopi</code> draws rings around a center. Pick one from the Engine menu. This example is set to open with <code>neato</code>.</p>
+<pre class="dot"><code>graph {
+  a -- b -- c -- d -- a
+  a -- c
+  b -- d
+  d -- e
+}
+</code></pre>
+<p class="open"><a href="dot-editor.html#e=neato&amp;g=Z3JhcGggewogIGEgLS0gYiAtLSBjIC0tIGQgLS0gYQogIGEgLS0gYwogIGIgLS0gZAogIGQgLS0gZQp9Cg">Open this in the editor</a></p>
+<p>Next: <a href="guide-clusters.html">subgraphs and clusters</a>, <a href="guides.html">all guides</a>.</p>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<p>© 2026 Marrowbit. Marrowbit is not affiliated with or endorsed by JetBrains. IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o.</p>
+</div>
+</footer>
+</body>
+</html>

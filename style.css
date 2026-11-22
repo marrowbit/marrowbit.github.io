@@ -30,3 +30,8 @@ li{margin-bottom:.4rem}
 .site-footer a{color:var(--muted)}
 .site-footer nav{margin-bottom:.8rem}
 @media (min-width:36rem){.cards{grid-template-columns:1fr 1fr}}
+pre.dot,pre.dot-no{margin:0 0 .4rem;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,Menlo,monospace;tab-size:2}
+p.open{margin:0 0 1.4rem;font-size:.95rem}
+code{font:.9em ui-monospace,Consolas,Menlo,monospace}
+table.ref{border-collapse:collapse;margin:0 0 1rem;width:100%;font-size:.95rem}
+table.ref th,table.ref td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left;vertical-align:top}
