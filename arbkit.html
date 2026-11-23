@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArbKit: Flutter Localization | Marrowbit</title>
+<meta name="description" content="ArbKit checks, edits and generates Flutter ARB localization files in JetBrains IDEs: inspections, translations table, Extract to ARB and code generation on save.">
+
+<link rel="canonical" href="https://marrowbit.github.io/arbkit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marrowbit">
+<meta property="og:title" content="ArbKit: Flutter Localization | Marrowbit">
+<meta property="og:description" content="ArbKit checks, edits and generates Flutter ARB localization files in JetBrains IDEs: inspections, translations table, Extract to ARB and code generation on save.">
+<meta property="og:url" content="https://marrowbit.github.io/arbkit.html">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274b8f'/%3E%3Cpath d='M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Marrowbit home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M22 5C14 7 9 14 8 24l3-1c0-3 1-5 2-7 2 0 6-1 9-11z" fill="currentColor"/><path d="M7 27l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<span>Marrowbit</span>
+</a>
+<nav aria-label="Main">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="36" height="36" rx="8" fill="#1f5fbf"/><path d="M14 9c-3 0-4 1.5-4 4v3.5c0 1.5-1 3.5-3 3.5 2 0 3 2 3 3.5V27c0 2.5 1 4 4 4M26 9c3 0 4 1.5 4 4v3.5c0 1.5 1 3.5 3 3.5-2 0-3 2-3 3.5V27c0 2.5-1 4-4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20.5l3.5 3.5 7-8" stroke="#f5c518" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>ArbKit: Flutter Localization</h1>
+<p>A plugin for JetBrains IDEs that keeps the ARB files of a Flutter app complete and correct. It works with the official <code>gen-l10n</code> setup (<code>l10n.yaml</code>) and with <code>intl_utils</code> projects (<code>flutter_intl:</code> in <code>pubspec.yaml</code>), in single packages and monorepos.</p>
+<p class="soon">Coming soon to JetBrains Marketplace. Paid, with a 30-day free trial.</p>
+
+<h2>What it does</h2>
+<h3>Catches localization bugs before release</h3>
+<ul>
+<li>Keys missing from a locale, compared with the template. One quick fix adds all of them with the template text.</li>
+<li>Extra keys that the template does not have.</li>
+<li>Key names that are not valid Dart getter names.</li>
+<li>Broken ICU messages: unclosed braces, bad plural or select.</li>
+<li>Placeholders used in a message but not declared in <code>@key</code>, or declared but unused. A quick fix declares them.</li>
+<li>Placeholders that differ between a locale and the template.</li>
+<li>Keys that no Dart code uses (a weak warning).</li>
+</ul>
+
+<h3>Generates code when you save</h3>
+<p>Save an ARB file and ArbKit runs your own <code>flutter gen-l10n</code> or <code>dart run intl_utils:generate</code> in the background. Several saves in a row cause one run. Errors show as a notification with the tool's output. You can turn auto-generation off and run it from Tools | Generate Flutter Localizations instead.</p>
+
+<h3>Connects Dart code and ARB files</h3>
+<ul>
+<li>Ctrl+B on a getter such as <code>AppLocalizations.of(context)!.title</code> or <code>S.of(context).title</code> opens the key in the template ARB file.</li>
+<li><b>Extract string to ARB</b> (Alt+Enter on a string literal) adds the text to the template as a new key and replaces the literal with the getter. <code>$name</code> and <code>${a.b}</code> become ICU placeholders.</li>
+<li>Optional folding shows the template text in place of getters.</li>
+</ul>
+
+<h3>Shows all translations in one table</h3>
+<p>The ArbKit tool window lists every key with one column per locale. Filter by text, show only rows with missing translations, edit a cell, or add, rename and delete a key in all ARB files at once. Each edit is one undo step.</p>
+
+<h2>Privacy</h2>
+<p>ArbKit works offline. It makes no network requests and sends none of your strings anywhere. See the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>A JetBrains IDE version 2025.2 or later with the Dart plugin.</li>
+<li>For code generation: the Flutter or Dart SDK set in the Dart plugin settings, or on the PATH.</li>
+</ul>
+
+<h2>Help</h2>
+<p>Settings are in Settings | Tools | ArbKit. See the <a href="support.html#arbkit">support page</a>, or email <a href="mailto:quillbyte.support@gmail.com">quillbyte.support@gmail.com</a>.</p>
+<p>"Flutter" and "Dart" are trademarks of Google LLC, used here only to describe what the plugin works with. ArbKit is not affiliated with or endorsed by Google or JetBrains.</p>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="index.html">Home</a>
+<a href="dot-editor.html">DOT editor</a>
+<a href="guides.html">Guides</a>
+<a href="support.html">Support</a>
+<a href="eula.html">License</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<p>© 2026 Marrowbit. Marrowbit is not affiliated with or endorsed by JetBrains. IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o.</p>
+</div>
+</footer>
+</body>
+</html>

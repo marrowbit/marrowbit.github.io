@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://marrowbit.github.io/</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/support.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/eula.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/privacy.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/guides.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/guide-syntax.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/guide-attributes.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/guide-clusters.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/guide-vs-mermaid.html</loc><lastmod>2026-11-22</lastmod></url>
-<url><loc>https://marrowbit.github.io/dot-editor.html</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://marrowbit.github.io/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/arbkit.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/support.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/eula.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/privacy.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/guides.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/guide-syntax.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/guide-attributes.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/guide-clusters.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/guide-vs-mermaid.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://marrowbit.github.io/dot-editor.html</loc><lastmod>2026-11-23</lastmod></url>
 </urlset>

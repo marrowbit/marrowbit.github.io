@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support | Marrowbit</title>
-<meta name="description" content="How to get help with Marrowbit language packs and DotView: install, switch language, register, report problems.">
+<meta name="description" content="How to get help with Marrowbit language packs, DotView and ArbKit: install, switch language, register, report problems.">
 
 <link rel="canonical" href="https://marrowbit.github.io/support.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marrowbit">
 <meta property="og:title" content="Support | Marrowbit">
-<meta property="og:description" content="How to get help with Marrowbit language packs and DotView: install, switch language, register, report problems.">
+<meta property="og:description" content="How to get help with Marrowbit language packs, DotView and ArbKit: install, switch language, register, report problems.">
 <meta property="og:url" content="https://marrowbit.github.io/support.html">
 <meta name="twitter:card" content="summary">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
@@ -43,7 +43,7 @@
 <h2>What to include in a request</h2>
 <ul>
 <li>The IDE name and version.</li>
-<li>The plugin name and version (pack or DotView).</li>
+<li>The plugin name and version (pack, DotView or ArbKit).</li>
 <li>The English text, or a screenshot.</li>
 <li>What you expected to see.</li>
 </ul>
@@ -69,6 +69,14 @@
 <li>Settings: Settings &gt; Tools &gt; DotView (default engine, auto-render, render delay, preview background).</li>
 </ol>
 <p>Report a rendering bug: email the smallest .dot file that shows it, plus the IDE name and version and the DotView version.</p>
+<h2 id="arbkit">ArbKit: Flutter Localization</h2>
+<ol>
+<li>Install: in the IDE, open Settings &gt; Plugins &gt; Marketplace, search for ArbKit, click Install, restart the IDE if asked. ArbKit needs the Dart plugin.</li>
+<li>Trial and license: ArbKit is paid and has a 30-day trial. To start the trial or enter your license, use Help &gt; Register. Without a license or trial, ArbKit's features are switched off.</li>
+<li>Settings: Settings &gt; Tools &gt; ArbKit (auto-generation on or off, wait time, generator, extra arguments, folding).</li>
+<li>Code generation needs the Flutter or Dart SDK, set in the Dart plugin settings or on the PATH. If it fails, the notification shows the tool's output.</li>
+</ol>
+<p>Report a bug: email the ARB files (or a small copy that shows the problem), your <code>l10n.yaml</code> or <code>pubspec.yaml</code> localization section, the IDE name and version and the ArbKit version.</p>
 <h2>Billing</h2>
 <p>Purchases, invoices, license keys and refunds are processed by JetBrains Marketplace under its terms. For a refund, contact JetBrains sales support. You can also email us and we will help with the request.</p>
 <h2>Legal</h2>
